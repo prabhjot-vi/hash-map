@@ -56,9 +56,32 @@ private:
     }
 };
 
+std::ostream &operator<<(std::ostream &oStr, const std::vector<std::string> &list)
+{
+
+    oStr << "[";
+    for (size_t index = 0; index < list.size(); ++index)
+    {
+        const std::string &str{list.at(index)};
+
+        if (!str.empty())
+        {
+            oStr << index << ": " << str << ", ";
+        }
+    }
+    oStr << "]";
+
+    return oStr;
+}
+
 std::ostream &operator<<(std::ostream &oStr, const HashMap &hMap)
 {
     oStr << "HashMap("
+         << hMap.getSize() << ','
+         << hMap.getBuffer()
+         << ")";
+
+    return oStr;
 }
 
 int main()
@@ -67,7 +90,11 @@ int main()
 
     hMap.add("name", "Prabhjot Singh");
 
-    std::cout << "Name: " << hMap.get("name") << '\n';
+    hMap.add("age", "20");
+
+    hMap.add("jlfsdjasjdflsafdlsalfdfas", "lsjjldlsddaad");
+
+    std::cout << hMap;
 
     return 0;
 }
