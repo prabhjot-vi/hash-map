@@ -30,6 +30,14 @@
             }
         },
         {
+            "name": "gcc",
+            "hidden": true,
+            "cacheVariables": {
+                "CMAKE_CXX_COMPILER": "g++",
+                "CMAKE_C_COMPILER": "gcc"
+            }
+        },
+        {
             "name": "windows-release",
             "inherits": [
                 "release",
@@ -44,6 +52,22 @@
                 "msvc",
                 "ninja"
             ]
+        },
+        {
+            "name": "linux-release",
+            "inherits": [
+                "release",
+                "gcc",
+                "ninja"
+            ]
+        },
+        {
+            "name": "linux-debug",
+            "inherits": [
+                "debug",
+                "gcc",
+                "ninja"
+            ]
         }
     ],
     "buildPresets": [
@@ -54,6 +78,14 @@
         {
             "name": "windows-debug",
             "configurePreset": "windows-debug"
+        },
+        {
+            "name": "linux-release",
+            "configurePreset": "linux-release"
+        },
+        {
+            "name": "linux-debug",
+            "configurePreset": "linux-debug"
         }
     ]
 }

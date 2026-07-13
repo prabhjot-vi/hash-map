@@ -94,7 +94,7 @@ int main()
 
     hMap.add("jlfsdjasjdflsafdlsalfdfas", "lsjjldlsddaad");
 
-    std::cout << hMap;
+    std::cout << hMap << '\n';
 
     return 0;
 }
